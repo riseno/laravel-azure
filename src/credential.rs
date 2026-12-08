@@ -158,8 +158,11 @@ fn certificate(_: &AzureConfig, _: ClientOptions) -> laravel::Result<Arc<dyn Tok
 
 #[cfg(test)]
 mod tests {
+    use azure_core::http::Transport;
+
     use super::*;
     use crate::config::tests::read;
+    use crate::http::LaravelHttpClient;
 
     const PRINCIPAL: [(&str, &str); 2] = [
         ("AZURE_TENANT_ID", "test-tenant"),
@@ -266,6 +269,12 @@ mod tests {
             ("AZURE_FEDERATED_TOKEN_FILE", token_file.to_str().unwrap()),
         ]));
 
+        // Laravel's HTTP client, as the SDK's own needs the TLS provider an application installs.
+        let options = ClientOptions {
+            transport: Some(Transport::new(Arc::new(LaravelHttpClient::new()))),
+            ..ClientOptions::default()
+        };
+
         for source in [
             Source::ClientSecret,
             Source::WorkloadIdentity,
@@ -275,7 +284,7 @@ mod tests {
             Source::AzureDeveloperCli,
         ] {
             source
-                .credential(&config, ClientOptions::default())
+                .credential(&config, options.clone())
                 .unwrap_or_else(|error| panic!("{}: {error}", source.name()));
         }
         std::fs::remove_file(token_file).unwrap();

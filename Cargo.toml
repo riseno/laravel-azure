@@ -14,7 +14,8 @@ publish = false
 exclude = [".env"]
 
 # Each feature by name, not `all-features`, so that a new service is measured first: laravel-aws
-# ran out of docs.rs's 6 GiB with all its features. `certificate` adds no API.
+# ran out of docs.rs's 6 GiB with all its features. On a GitHub runner, in 6 GiB and 2 CPUs with
+# docs.rs's nightly rustdoc, these six peak at 1.9 GiB. `certificate` adds no API.
 [package.metadata.docs.rs]
 features = ["blob", "cosmos", "eventhubs", "keys", "queue", "secrets"]
 

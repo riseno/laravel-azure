@@ -135,8 +135,12 @@ async fn cosmos_db_writes_and_reads_an_item_through_its_emulator() {
             .upsert_item("42", "42", json!({"id": "42", "status": "shipped"}), None)
             .await
             .unwrap();
-        let item = orders.read_item("42", "42", None).await.unwrap();
-        let item: Value = serde_json::from_slice(&item.into_body().single().unwrap()).unwrap();
+        let item: Value = orders
+            .read_item("42", "42", None)
+            .await
+            .unwrap()
+            .into_model()
+            .unwrap();
 
         assert_eq!(item["status"], "shipped");
     })
