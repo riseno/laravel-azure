@@ -9,7 +9,6 @@ readme = "README.md"
 repository = "https://github.com/riseno/laravel-azure"
 keywords = ["laravel", "azure", "azure-sdk", "azurite"]
 categories = ["web-programming", "api-bindings"]
-publish = false
 # Git already leaves it out. This keeps it out when packaging outside git too.
 exclude = [".env"]
 
