@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    # Tags run the same checks through release.yml.
+    branches: ['**']
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  # The debug info of every packaged SDK crate, in each test binary, fills the runner's disk.
+  CARGO_PROFILE_DEV_DEBUG: 0
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo clippy --all-targets --all-features -- -D warnings
+      - run: cargo test
+      - run: cargo test --all-features
+
+  # tests/emulators.rs against Azurite and the Cosmos DB emulator.
+  emulators:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Start the emulators
+        run: |
+          docker run -d --name azurite -p 10000:10000 -p 10001:10001 mcr.microsoft.com/azure-storage/azurite \
+            azurite --blobHost 0.0.0.0 --queueHost 0.0.0.0 --skipApiVersionCheck
+          docker run -d --name cosmos -p 8081:8081 -p 8080:8080 \
+            mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator:vnext-latest \
+            --enable-explorer false --enable-telemetry false
+      - run: cargo test --features blob,queue,cosmos --test emulators --no-run
+      - name: Wait for the emulators
+        run: |
+          for attempt in $(seq 90); do
+            if curl -s -o /dev/null http://127.0.0.1:10000 && curl -s -o /dev/null http://127.0.0.1:10001 \
+              && curl -sf -o /dev/null http://localhost:8080/ready; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs azurite
+          docker logs cosmos
+          exit 1
+      - name: cargo test --test emulators
+        env:
+          AZURITE_CONNECTION_STRING: UseDevelopmentStorage=true
+          # The emulator's well-known key, which Microsoft publishes for it.
+          COSMOS_EMULATOR_CONNECTION_STRING: AccountEndpoint=http://localhost:8081/;AccountKey=C2y6yDjf5/R+ob0N8A7Cgv30VRDJIWEHLM+4QDU5DE2nQ9nDuVTqobD4b8mGGyPMbIZnqyMsEcaGQy67XIw/Jw==
+        # A test that skips says so, and here nothing may skip.
+        run: |
+          set -o pipefail
+          cargo test --features blob,queue,cosmos --test emulators -- --nocapture 2>&1 | tee emulators.log
+          ! grep -q '^skipped:' emulators.log

@@ -1,0 +1,94 @@
+[package]
+name = "laravel-azure"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Azure SDK for Rust clients in Laravel Rust, configured from the application's environment."
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/riseno/laravel-azure"
+keywords = ["laravel", "azure", "azure-sdk", "azurite"]
+categories = ["web-programming", "api-bindings"]
+publish = false
+# Git already leaves it out. This keeps it out when packaging outside git too.
+exclude = [".env"]
+
+# Each feature by name, not `all-features`, so that a new service is measured first: laravel-aws
+# ran out of docs.rs's 6 GiB with all its features. `certificate` adds no API.
+[package.metadata.docs.rs]
+features = ["blob", "cosmos", "eventhubs", "keys", "queue", "secrets"]
+
+# One feature for each service this crate packages, named after the last word of its `azure_*`
+# crate. `eventhubs` is experimental, as its crate is still 0.x.
+[features]
+blob = ["dep:azure_storage_blob"]
+cosmos = ["dep:azure_data_cosmos"]
+eventhubs = ["dep:azure_messaging_eventhubs"]
+keys = ["dep:azure_security_keyvault_keys"]
+queue = ["dep:azure_storage_queue"]
+secrets = ["dep:azure_security_keyvault_secrets"]
+# A service principal's certificate, `AZURE_CLIENT_CERTIFICATE_PATH`, which azure_identity reads
+# with OpenSSL.
+certificate = ["azure_identity/client_certificate"]
+
+[dependencies]
+laravel = { package = "laravel-rust", version = "=0.2.0", default-features = false }
+# Without their default features, which compile aws-lc for reqwest's TLS: reqwest uses the `ring`
+# provider that Laravel installs when the application starts. `reqwest` is the SDK's own HTTP
+# client, `hmac_rust` signs Shared Key requests, and `tokio` runs the SDK's retries.
+azure_core = { version = "1.1", default-features = false, features = ["reqwest", "hmac_rust", "tokio"] }
+azure_identity = { version = "1", default-features = false, features = ["tokio"] }
+# The rest are already in azure_core's or laravel-rust's dependency tree.
+async-trait = "0.1"
+futures = "0.3"
+serde_json = "1"
+tokio = { version = "1", features = ["sync"] }
+
+# The packaged services.
+azure_data_cosmos = { version = "1.1", default-features = false, features = ["key_auth", "reqwest"], optional = true }
+# Its AMQP transport uses native-tls, which is OpenSSL on Linux, whatever its features say.
+azure_messaging_eventhubs = { version = "0.15", optional = true }
+azure_security_keyvault_keys = { version = "1", default-features = false, optional = true }
+azure_security_keyvault_secrets = { version = "1", default-features = false, optional = true }
+azure_storage_blob = { version = "1.1", default-features = false, features = ["tokio"], optional = true }
+azure_storage_queue = { version = "1.1", default-features = false, optional = true }
+
+[dev-dependencies]
+# Cosmos DB's control plane, for the emulator's database in tests/emulators.rs.
+azure_data_cosmos = { version = "1.1", default-features = false, features = ["control_plane"] }
+# Already in laravel-rust's dependency tree. The tests read the spans and log lines of the calls.
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["registry", "std"] }
+
+# The tests that call the packaged services.
+[[test]]
+name = "storage"
+required-features = ["blob", "queue"]
+
+[[test]]
+name = "keyvault"
+required-features = ["secrets", "keys"]
+
+[[test]]
+name = "tracing"
+required-features = ["blob"]
+
+[[test]]
+name = "leaks"
+required-features = ["blob", "secrets"]
+
+[[test]]
+name = "cosmos"
+required-features = ["cosmos"]
+
+[[test]]
+name = "eventhubs"
+required-features = ["eventhubs"]
+
+[[test]]
+name = "emulators"
+required-features = ["blob", "queue", "cosmos"]
+
+[[test]]
+name = "certificate"
+required-features = ["certificate"]

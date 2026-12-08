@@ -1,0 +1,15 @@
+# The default rules, without the throwaway certificate that only the test suite signs with, and
+# the emulators' keys, which Microsoft publishes.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Test-only keys under tests/fixtures, named test-only-*"
+paths = ['''^tests/fixtures/test-only-[^/]+$''']
+
+[[allowlists]]
+description = "The well-known keys Microsoft publishes for Azurite and the Cosmos DB emulator"
+regexes = [
+    '''Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==''',
+    '''C2y6yDjf5/R\+ob0N8A7Cgv30VRDJIWEHLM\+4QDU5DE2nQ9nDuVTqobD4b8mGGyPMbIZnqyMsEcaGQy67XIw/Jw==''',
+]
