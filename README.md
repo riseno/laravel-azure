@@ -2,13 +2,13 @@
 
 [Azure SDK for Rust](https://github.com/Azure/azure-sdk-for-rust) clients in [Laravel Rust](https://laravel.com/rust), the Azure counterpart of [laravel-aws](https://github.com/riseno/laravel-aws) and [laravel-gcp](https://github.com/riseno/laravel-gcp). This crate packages the Azure services an application calls most, and gives each one a client built from one shared set of credentials, read from the variables Microsoft's own tools read: `laravel_azure::blob().await?`. The credentials come from a service principal, a workload identity, managed identity or the Azure CLI's login, in Azure Identity's default order, and Blob and Queue Storage also take a storage key, a SAS token or Azurite. By default every HTTP request goes through Laravel's HTTP client, so it shows up in Laravel's tracing and `client::fake()` answers it in tests.
 
-Requires Rust 1.99 or newer and `laravel-rust` 0.2.0. Add it with a feature for each [service](#services) you call:
+Requires Rust 1.99 or newer and `laravel-rust` 0.3.0. Add it with a feature for each [service](#services) you call:
 
 ```toml
-laravel-azure = { version = "0.1", features = ["blob", "secrets"] }
+laravel-azure = { version = "0.2", features = ["blob", "secrets"] }
 ```
 
-Then register the provider in `src/app.rs`:
+For `laravel-rust` 0.2, use `version = "0.1"`. Then register the provider in `src/app.rs`:
 
 ```rust
 .with_providers(|providers| {

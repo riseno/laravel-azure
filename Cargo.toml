@@ -1,6 +1,6 @@
 [package]
 name = "laravel-azure"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.99"
 description = "Azure SDK for Rust clients in Laravel Rust, configured from the application's environment."
@@ -32,7 +32,7 @@ secrets = ["dep:azure_security_keyvault_secrets"]
 certificate = ["azure_identity/client_certificate"]
 
 [dependencies]
-laravel = { package = "laravel-rust", version = "=0.2.0", default-features = false }
+laravel = { package = "laravel-rust", version = "=0.3.0", default-features = false }
 # Without their default features, which compile aws-lc for reqwest's TLS: reqwest uses the `ring`
 # provider that Laravel installs when the application starts. `reqwest` is the SDK's own HTTP
 # client, `hmac_rust` signs Shared Key requests, and `tokio` runs the SDK's retries.
