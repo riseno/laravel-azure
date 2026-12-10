@@ -5,7 +5,7 @@ use azure_core::credentials::{Secret, TokenCredential};
 use azure_core::http::{ClientOptions, Url};
 use laravel::Error;
 
-use crate::shared_key::SharedKeyPolicy;
+use super::shared_key::SharedKeyPolicy;
 use crate::{Azure, AzureConfig};
 
 /// Azurite's account, which Microsoft publishes for the emulator: `UseDevelopmentStorage=true`.

@@ -3,6 +3,13 @@
 //! [`Azure`] and a helper for each of its clients, such as `azure.blob()` and
 //! `laravel_azure::blob().await?`.
 
+#[cfg(feature = "cosmos")]
+mod cosmos_account;
+#[cfg(any(feature = "blob", feature = "queue"))]
+mod shared_key;
+#[cfg(any(feature = "blob", feature = "queue"))]
+mod storage;
+
 #[allow(
     unused_imports,
     reason = "without a service's feature, no client needs them"
@@ -118,7 +125,7 @@ mod build {
     pub(super) async fn blob(azure: &Azure) -> laravel::Result<crate::blob::BlobServiceClient> {
         use crate::blob::{BlobServiceClient, BlobServiceClientOptions};
 
-        let account = crate::storage::StorageAccount::of(azure.config())?;
+        let account = super::storage::StorageAccount::of(azure.config())?;
         let options = BlobServiceClientOptions {
             client_options: account.client_options(azure),
             ..BlobServiceClientOptions::default()
@@ -135,7 +142,7 @@ mod build {
     pub(super) async fn queue(azure: &Azure) -> laravel::Result<crate::queue::QueueServiceClient> {
         use crate::queue::{QueueServiceClient, QueueServiceClientOptions};
 
-        let account = crate::storage::StorageAccount::of(azure.config())?;
+        let account = super::storage::StorageAccount::of(azure.config())?;
         let options = QueueServiceClientOptions {
             client_options: account.client_options(azure),
             ..QueueServiceClientOptions::default()
@@ -186,8 +193,8 @@ mod build {
     pub(super) async fn cosmos(azure: &Azure) -> laravel::Result<crate::cosmos::CosmosClient> {
         use crate::cosmos::CosmosClientBuilder;
 
-        let account = crate::cosmos_account::account(azure.config(), azure.credential())?;
-        let routing = crate::cosmos_account::routing(azure.config());
+        let account = super::cosmos_account::account(azure.config(), azure.credential())?;
+        let routing = super::cosmos_account::routing(azure.config());
 
         Ok(CosmosClientBuilder::new().build(account, routing).await?)
     }

@@ -18,17 +18,11 @@
 mod azure;
 mod command;
 mod config;
-#[cfg(feature = "cosmos")]
-mod cosmos_account;
 mod credential;
 mod http;
 mod provider;
 mod runtime;
 mod services;
-#[cfg(any(feature = "blob", feature = "queue"))]
-mod shared_key;
-#[cfg(any(feature = "blob", feature = "queue"))]
-mod storage;
 
 pub use azure::{Azure, client};
 /// The `azure_core` crate, for the credentials' and clients' types, such as `ClientOptions`.
