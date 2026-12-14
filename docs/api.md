@@ -65,7 +65,7 @@ Functions at the crate root, for code that has no `Azure` at hand. Each resolves
 | `laravel_azure::queue` | `azure_storage_queue` 1.1 | `queue` |
 | `laravel_azure::secrets` | `azure_security_keyvault_secrets` 1 | `secrets` |
 | `laravel_azure::keys` | `azure_security_keyvault_keys` 1 | `keys` |
-| `laravel_azure::cosmos` | `azure_data_cosmos` 1.1 | `cosmos` |
+| `laravel_azure::cosmos` | `azure_data_cosmos` 1.0 | `cosmos` |
 | `laravel_azure::eventhubs` | `azure_messaging_eventhubs` 0.15 | `eventhubs` |
 
 ## Features
@@ -78,7 +78,7 @@ None is on by default. Each service's feature compiles its SDK crate and adds it
 | `queue` | Queue Storage | `azure_storage_queue`, without its default features |
 | `secrets` | Key Vault secrets | `azure_security_keyvault_secrets`, without its default features |
 | `keys` | Key Vault keys | `azure_security_keyvault_keys`, without its default features |
-| `cosmos` | Cosmos DB | `azure_data_cosmos` with `key_auth` and `reqwest`. It bundles Microsoft's prebuilt query plan library, which it loads at runtime, and plans queries with the gateway where it can't. |
+| `cosmos` | Cosmos DB | `azure_data_cosmos` 1.0 with `key_auth` and `reqwest`. It plans the queries it can in Rust, and asks the gateway for the rest. 1.1.0 and its macros crate are yanked, and 1.1.1 still needs those macros, so this crate stays on 1.0 until they're released again. |
 | `eventhubs` | Event Hubs, experimental | `azure_messaging_eventhubs` 0.15, the last version on the stable `azure_core` 1.x. Its AMQP transport uses native-tls, which compiles OpenSSL on Linux. |
 | `certificate` | A service principal's certificate, `AZURE_CLIENT_CERTIFICATE_PATH` | `azure_identity`'s `client_certificate`, which reads the file with OpenSSL |
 

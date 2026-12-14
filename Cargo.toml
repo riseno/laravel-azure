@@ -46,7 +46,8 @@ serde_json = "1"
 tokio = { version = "1", features = ["sync"] }
 
 # The packaged services.
-azure_data_cosmos = { version = "1.1", default-features = false, features = ["key_auth", "reqwest"], optional = true }
+# 1.1.0 is yanked with its macros crate, which 1.1.1 still needs. Lift once macros 1.1.x is out.
+azure_data_cosmos = { version = ">=1.0, <1.1", default-features = false, features = ["key_auth", "reqwest"], optional = true }
 # Its AMQP transport uses native-tls, which is OpenSSL on Linux, whatever its features say.
 azure_messaging_eventhubs = { version = "0.15", optional = true }
 azure_security_keyvault_keys = { version = "1", default-features = false, optional = true }
@@ -56,7 +57,7 @@ azure_storage_queue = { version = "1.1", default-features = false, optional = tr
 
 [dev-dependencies]
 # Cosmos DB's control plane, for the emulator's database in tests/emulators.rs.
-azure_data_cosmos = { version = "1.1", default-features = false, features = ["control_plane"] }
+azure_data_cosmos = { version = "1", default-features = false, features = ["control_plane"] }
 # Already in laravel-rust's dependency tree. The tests read the spans and log lines of the calls.
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", default-features = false, features = ["registry", "std"] }

@@ -17,6 +17,10 @@ const AZURITE_KEY: &str =
 #[derive(Debug)]
 pub(crate) struct StorageAccount {
     pub(crate) blob: Url,
+    #[cfg_attr(
+        not(feature = "queue"),
+        allow(dead_code, reason = "only the Queue client reads it")
+    )]
     pub(crate) queue: Url,
     /// The account's name and key, which sign each request with Shared Key, or `None` for the
     /// shared credentials' Entra ID token, or for the SAS token in the endpoints.

@@ -25,9 +25,33 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - run: cargo fmt --check
       - run: cargo clippy --all-targets -- -D warnings
-      - run: cargo clippy --all-targets --all-features -- -D warnings
       - run: cargo test
       - run: cargo test --all-features
+
+  # Each feature alone, and all of them, so a feature that only builds beside another shows up.
+  features:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        features: [blob, cosmos, eventhubs, keys, queue, secrets, certificate, all]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.features }}
+      - name: cargo build and cargo clippy
+        run: |
+          if [ "${{ matrix.features }}" = all ]; then
+            flags=--all-features
+          else
+            flags="--no-default-features --features ${{ matrix.features }}"
+          fi
+          cargo build $flags
+          cargo clippy --all-targets $flags -- -D warnings
 
   # tests/emulators.rs against Azurite and the Cosmos DB emulator.
   emulators:
