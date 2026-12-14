@@ -18,7 +18,7 @@
 Turn on a feature for each [service](#services) you call:
 
 ```toml
-laravel-azure = { version = "0.2", features = ["blob", "secrets"] }
+laravel-azure = { version = "0.3", features = ["blob", "secrets"] }
 ```
 
 Then register the provider in `src/app.rs`:
@@ -181,7 +181,7 @@ Each feature packages one Azure service, and compiles one SDK crate, so turn on 
 
 `eventhubs` is experimental because `azure_messaging_eventhubs` is still 0.x: this crate pins 0.15, the last one on the stable `azure_core` 1.x. [docs/api.md](docs/api.md#features) has each feature's crate and what it compiles.
 
-Cosmos DB's control-plane methods, such as `create_database`, need its `control_plane` feature. Turn it on in a dependency of your own, and it's on in `laravel_azure::cosmos` too. Ask for version `1`, not `1.1`: this crate stays on `azure_data_cosmos` 1.0 for now, and [docs/api.md](docs/api.md#features) says why.
+Cosmos DB's control-plane methods, such as `create_database`, need its `control_plane` feature. Turn it on in a dependency of your own, and it's on in `laravel_azure::cosmos` too. Ask for version `1`, not `1.1`: this crate stays on `azure_data_cosmos` 1.0 for now, so 1.1's `read_many`, cross-partition `GROUP BY` and `c2.` checkpoints are gone, and [docs/api.md](docs/api.md#features) says why.
 
 ```toml
 azure_data_cosmos = { version = "1", default-features = false, features = ["control_plane"] }

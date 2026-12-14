@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
+
+Released on 2026-12-14.
+
+**Upgrading from 0.2.** Cosmos DB is on `azure_data_cosmos` 1.0 until Azure fixes its yanked 1.1 macros crate. The 1.1-only APIs (`read_many`, cross-partition `GROUP BY`, and resuming `c2.` checkpoints) are gone for now. An app that depends on `azure_data_cosmos = "1.1"` itself must change it to `"1"`.
 
 - Added the packages.atomesh.io page as the crate's homepage on crates.io.
 - `cosmos` installs in a new project again: `azure_data_cosmos` is pinned to 1.0 (`>=1.0, <1.1`). Azure yanked `azure_data_cosmos` 1.1.0 and its `azure_data_cosmos_macros`, and 1.1.1 still needs those macros, so a project without a lockfile failed to resolve. 1.0 has none of 1.1's additions, such as `read_many` and cross-partition `GROUP BY`, plans queries in Rust or with the gateway instead of Microsoft's prebuilt library, and can't resume the `c2.` query and change-feed checkpoints that 1.1 writes. A dependency of your own on `azure_data_cosmos`, for `control_plane`, needs version `1`, not `1.1`.

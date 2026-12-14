@@ -1,6 +1,6 @@
 # laravel-azure API reference
 
-Every public item of laravel-azure 0.2, the variables it reads, its features and its errors. The [README](../README.md) shows how to use them, and [docs.rs](https://docs.rs/laravel-azure) has each item's documentation.
+Every public item of laravel-azure 0.3, the variables it reads, its features and its errors. The [README](../README.md) shows how to use them, and [docs.rs](https://docs.rs/laravel-azure) has each item's documentation.
 
 - [Provider](#provider)
 - [Azure](#azure)
@@ -78,7 +78,7 @@ None is on by default. Each service's feature compiles its SDK crate and adds it
 | `queue` | Queue Storage | `azure_storage_queue`, without its default features |
 | `secrets` | Key Vault secrets | `azure_security_keyvault_secrets`, without its default features |
 | `keys` | Key Vault keys | `azure_security_keyvault_keys`, without its default features |
-| `cosmos` | Cosmos DB | `azure_data_cosmos` 1.0 with `key_auth` and `reqwest`. It plans the queries it can in Rust, and asks the gateway for the rest. 1.1.0 and its macros crate are yanked, and 1.1.1 still needs those macros, so this crate stays on 1.0 until they're released again. |
+| `cosmos` | Cosmos DB | `azure_data_cosmos` 1.0 with `key_auth` and `reqwest`. It plans the queries it can in Rust, and asks the gateway for the rest. 1.1.0 and its macros crate are yanked, and 1.1.1 still needs those macros, so this crate stays on 1.0 until they're released again. 1.1's `read_many`, cross-partition `GROUP BY` and the resuming of `c2.` checkpoints are gone for now, and an app that depends on `azure_data_cosmos = "1.1"` itself must change it to `"1"`. |
 | `eventhubs` | Event Hubs, experimental | `azure_messaging_eventhubs` 0.15, the last version on the stable `azure_core` 1.x. Its AMQP transport uses native-tls, which compiles OpenSSL on Linux. |
 | `certificate` | A service principal's certificate, `AZURE_CLIENT_CERTIFICATE_PATH` | `azure_identity`'s `client_certificate`, which reads the file with OpenSSL |
 
