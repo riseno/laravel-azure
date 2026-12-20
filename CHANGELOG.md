@@ -2,7 +2,7 @@
 
 ## 0.4.0
 
-Released on 2026-12-19.
+Released on 2026-12-20.
 
 - Supports `laravel-rust` 0.4.0, which it now requires. For `laravel-rust` 0.3, stay on 0.3.
 - No changes to the crate's API: 0.4.0's breaking changes don't touch it.
