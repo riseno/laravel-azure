@@ -11,14 +11,14 @@
 ## Requirements
 
 - Rust 1.99 or newer.
-- `laravel-rust` 0.3.0. For `laravel-rust` 0.2, use laravel-azure 0.1.
+- `laravel-rust` 0.4.0. For `laravel-rust` 0.3, use laravel-azure 0.3; for 0.2, use 0.1.
 
 ## Install
 
 Turn on a feature for each [service](#services) you call:
 
 ```toml
-laravel-azure = { version = "0.3", features = ["blob", "secrets"] }
+laravel-azure = { version = "0.4", features = ["blob", "secrets"] }
 ```
 
 Then register the provider in `src/app.rs`:

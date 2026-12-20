@@ -1,6 +1,6 @@
 # laravel-azure API reference
 
-Every public item of laravel-azure 0.3, the variables it reads, its features and its errors. The [README](../README.md) shows how to use them, and [docs.rs](https://docs.rs/laravel-azure) has each item's documentation.
+Every public item of laravel-azure 0.4, the variables it reads, its features and its errors. The [README](../README.md) shows how to use them, and [docs.rs](https://docs.rs/laravel-azure) has each item's documentation.
 
 - [Provider](#provider)
 - [Azure](#azure)
