@@ -65,7 +65,7 @@ Functions at the crate root, for code that has no `Azure` at hand. Each resolves
 | `laravel_azure::queue` | `azure_storage_queue` 1.1 | `queue` |
 | `laravel_azure::secrets` | `azure_security_keyvault_secrets` 1 | `secrets` |
 | `laravel_azure::keys` | `azure_security_keyvault_keys` 1 | `keys` |
-| `laravel_azure::cosmos` | `azure_data_cosmos` 1.0 | `cosmos` |
+| `laravel_azure::cosmos` | `azure_data_cosmos` 1.0 | `cosmos` | Cosmos DB | `azure_data_cosmos` 1.1.2 with `key_auth` and `reqwest`, the first 1.1 that resolves in a new project: 1.1.0 and 1.1.1 need a yanked macros crate. It has 1.1's `read_many`, cross-partition `GROUP BY` and aggregates, and full-text and hybrid search, and it writes `c2.` change-feed checkpoints, which 1.0 can't read; it still reads and writes `c1.` query checkpoints. |
 | `laravel_azure::eventhubs` | `azure_messaging_eventhubs` 0.15 | `eventhubs` |
 
 ## Features

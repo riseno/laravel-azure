@@ -181,10 +181,10 @@ Each feature packages one Azure service, and compiles one SDK crate, so turn on 
 
 `eventhubs` is experimental because `azure_messaging_eventhubs` is still 0.x: this crate pins 0.15, the last one on the stable `azure_core` 1.x. [docs/api.md](docs/api.md#features) has each feature's crate and what it compiles.
 
-Cosmos DB's control-plane methods, such as `create_database`, need its `control_plane` feature. Turn it on in a dependency of your own, and it's on in `laravel_azure::cosmos` too. Ask for version `1`, not `1.1`: this crate stays on `azure_data_cosmos` 1.0 for now, so 1.1's `read_many`, cross-partition `GROUP BY` and `c2.` checkpoints are gone, and [docs/api.md](docs/api.md#features) says why.
+Cosmos DB's control-plane methods, such as `create_database`, need its `control_plane` feature. Turn it on in a dependency of your own, and it's on in `laravel_azure::cosmos` too. Ask for version `1.1.2` or newer, the one this crate uses; [docs/api.md](docs/api.md#features) says why.
 
 ```toml
-azure_data_cosmos = { version = "1", default-features = false, features = ["control_plane"] }
+azure_data_cosmos = { version = "1.1.2", default-features = false, features = ["control_plane"] }
 ```
 
 ## A client of your own

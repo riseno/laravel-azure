@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.1
+
+Released on 2026-12-21.
+
+- `cosmos` is back on the current `azure_data_cosmos`, `1.1.2`, which no longer needs the yanked macros crate and installs in a new project. It fixes session tokens, and brings back 1.1's `read_many`, cross-partition `GROUP BY` and aggregates, and full-text and hybrid search, which 0.3 and 0.4.0 lost with the 1.0 pin.
+- **Saved checkpoints.** This crate stores no continuation tokens of its own, and the ones your app saved with 0.4.0 are `c1.` checkpoints, which 1.1.2 reads, so they keep working. Going the other way, 1.1.2 writes `c2.` change-feed checkpoints (its query checkpoints are `c1.` again), and 1.0 can't read a `c2.` one: don't go back to 0.4.0 with change-feed tokens saved by 0.4.1.
+- An app that depends on `azure_data_cosmos` itself needs `1.1.2` or newer, not `1.0`, for `control_plane`.
+- The GitHub Release's notes are this CHANGELOG entry, not GitHub's generated compare link.
+
 ## 0.4.0
 
 Released on 2026-12-20.
