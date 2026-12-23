@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+
+Released on 2026-12-23.
+
+- Supports `laravel-rust` 0.5.0, which it now requires (`=0.5.0`). For `laravel-rust` 0.4, stay on 0.4. No change to the crate's API was forced, and the crate makes no database writes, so the retry of writes after a dropped connection doesn't touch it.
+
 ## 0.4.1
 
 Released on 2026-12-21.
